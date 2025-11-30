@@ -1,0 +1,19 @@
+{
+  "name": "plan-vs-kaos-masterclass",
+  "version": "1.0.0",
+  "description": "GitHub Copilot Plan Mode Masterclass - Teaching plan-driven development",
+  "scripts": {
+    "slide": "start slides/masterclass_slides.html",
+    "planned": "cd examples/planned-expense-tracker && npm install && npm start",
+    "vibe": "cd examples/vibe-coded-expense-tracker && npm install && npm start"
+  },
+  "keywords": [
+    "copilot",
+    "plan-mode",
+    "education",
+    "masterclass",
+    "ai-assisted-development"
+  ],
+  "author": "José Suárez Guerrero",
+  "license": "MIT"
+}

@@ -1,0 +1,105 @@
+EXPENSE TRACKER - DEVELOPMENT LOG (Stream of Consciousness)
+
+--- Hour 1 ---
+- Starting with basic Express server
+- Just going to store expenses in an array for now
+- Added POST /expenses endpoint
+- Testing with Postman...works!
+- Oh wait, need to add CORS
+- Added CORS, now frontend can call it
+
+--- Hour 2 ---
+- Building frontend form
+- HTML is getting messy...inline styles for speed
+- Form submission works!
+- Wait, need to add validation
+- Added validation on frontend...should probably be on backend too?
+- TODO: Add backend validation later
+
+--- Hour 3 ---
+- User wants to filter by category
+- Added category dropdown filter
+- Had to add query params to GET /expenses
+- Works but feels hacky
+
+--- Hour 4 ---
+- Realized expenses don't survive server restart
+- Started adding SQLite...
+- Actually this is getting complex, rolling back
+- Leaving in-memory for now
+- TODO: Add database "later"
+
+--- Hour 5 ---
+- User wants to delete expenses
+- Added DELETE endpoint
+- Frontend needed delete buttons
+- Used onclick handlers (quick and dirty)
+- Validation is inconsistent...POST has validation, DELETE doesn't check if expense exists
+
+--- Hour 6 ---
+- Tried to add tags feature
+- Added field to schema, started frontend form
+- Realized this is scope creep, abandoning it
+- Left commented code in case we revisit
+
+--- Hour 7 ---
+- Added stats endpoint (/stats)
+- Frontend doesn't use it yet
+- TODO: Maybe add a dashboard later?
+
+--- Hour 8 ---
+- Code review time
+- SO MANY TODOs
+- Inconsistent validation (some on frontend, some on backend, some nowhere)
+- Redundant middleware (body-parser AND express.json)
+- Unused dependencies (morgan, dotenv)
+- Global variables in frontend
+- Inline styles everywhere
+- Delete button doesn't confirm...added confirm() quickly
+
+--- Issues Found ---
+1. No database (data lost on restart)
+2. Validation is inconsistent
+3. Frontend has global variables
+4. Inline onclick handlers (not best practice)
+5. No error handling in many places
+6. Started features (tags, stats, edit) but never finished them
+7. Code duplication (date formatting, category icons)
+8. No separation of concerns (everything in one file)
+9. Package.json has unused dependencies
+10. No tests (never had time to write them)
+
+--- What I Would Change If I Had Planned ---
+- Use a plan before coding (vertical slices, not ad-hoc features)
+- Choose database upfront (SQLite or PostgreSQL, stick with it)
+- Consistent validation strategy (backend only, frontend just UX)
+- No scope creep (tags, stats, edit were NOT in original requirement)
+- Proper frontend structure (no globals, no inline handlers)
+- Remove unused code as I go (not leave it commented)
+
+--- Time Spent ---
+Total: ~8 hours
+- 4 hours: Initial implementation
+- 2 hours: Bug fixes and refactoring
+- 2 hours: Adding features users requested (delete, filter, etc.)
+
+If I had planned:
+- 0.5 hours: Planning (PRD, architecture, phases)
+- 2.5 hours: Phase 1 implementation (clean, no refactoring)
+- 1.5 hours: Phase 2 (database)
+- 1.5 hours: Phase 3 (filtering)
+- Total: 6 hours (25% faster, zero refactoring)
+
+--- Lessons Learned ---
+- Vibe coding feels fast but creates technical debt
+- Every "I'll fix it later" becomes a TODO that never gets done
+- Starting a feature without finishing it leaves dead code
+- No plan = scope creep = wasted time
+- Refactoring mid-implementation wastes time that planning would prevent
+
+--- Would I Vibe-Code Again? ---
+For a quick proof-of-concept: Maybe
+For production code: NEVER
+For learning: Use a plan, every time
+
+This is why planning matters.

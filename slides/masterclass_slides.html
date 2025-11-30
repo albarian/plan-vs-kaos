@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Copilot Plan Mode Masterclass - Interactive Slides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 600px;
+            padding: 60px 80px;
+            animation: fadeIn 0.8s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* SEGMENT 1: Problem Demo */
+        .slide.segment-1 {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            color: white;
+        }
+
+        .slide.segment-1 h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .slide.segment-1 .subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+            animation: slideInRight 1s ease-out 0.2s both;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .chaos-indicator {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-top: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* SEGMENT 2: Solution Demo */
+        .slide.segment-2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .slide.segment-2 h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 20px 0;
+            animation: bounceIn 1s ease-out 0.3s both;
+        }
+
+        .comparison-row {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .comparison-row:nth-child(1) { animation-delay: 0.3s; }
+        .comparison-row:nth-child(2) { animation-delay: 0.5s; }
+        .comparison-row:nth-child(3) { animation-delay: 0.7s; }
+        .comparison-row:nth-child(4) { animation-delay: 0.9s; }
+
+        .comparison-item {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-item.bad {
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .comparison-item.good {
+            border-left: 3px solid #51cf66;
+        }
+
+        .checkmark {
+            display: inline-block;
+            color: #51cf66;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .xmark {
+            display: inline-block;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* SEGMENT 3: Hands-On Planning */
+        .slide.segment-3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .slide.segment-3 h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.2s; }
+        .step:nth-child(2) { animation-delay: 0.4s; }
+        .step:nth-child(3) { animation-delay: 0.6s; }
+        .step:nth-child(4) { animation-delay: 0.8s; }
+
+        .step-number {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* SEGMENT 4: Implementation */
+        .slide.segment-4 {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .slide.segment-4 h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .phases-container {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .phase-card {
+            flex: 0 0 calc(25% - 11px);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+
+        .phase-card:nth-child(1) { animation-delay: 0.2s; }
+        .phase-card:nth-child(2) { animation-delay: 0.4s; }
+        .phase-card:nth-child(3) { animation-delay: 0.6s; }
+        .phase-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .phase-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .phase-card p {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        /* SEGMENT 5: Debrief */
+        .slide.segment-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+        }
+
+        .slide.segment-5 h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .reflection-questions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+            opacity: 0;
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .question:nth-child(1) { animation-delay: 0.2s; }
+        .question:nth-child(2) { animation-delay: 0.4s; }
+        .question:nth-child(3) { animation-delay: 0.6s; }
+        .question:nth-child(4) { animation-delay: 0.8s; }
+
+        .question h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .question p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        /* Navigation */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-indicator {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        .slide-counter {
+            color: #666;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                height: auto;
+                min-height: 600px;
+                padding: 30px 20px;
+            }
+
+            .slide h1 {
+                font-size: 2rem !important;
+            }
+
+            .steps-container, .reflection-questions {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-row {
+                flex-direction: column;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SEGMENT 1: PROBLEM DEMO -->
+        <section class="slide segment-1 active">
+            <div>
+                <h1>🎨 Vibe Coding Chaos</h1>
+                <p class="subtitle">What Happens When You Skip Planning</p>
+                
+                <div class="code-block">
+                    "Let me just start building... I'll figure it out as I go"
+                </div>
+                
+                <div class="code-block">
+                    "Actually, let's use a different database halfway through"
+                </div>
+                
+                <div class="code-block">
+                    "Wait, why doesn't the API match the frontend assumptions?"
+                </div>
+                
+                <div class="chaos-indicator">
+                    ⚠️ Technical Debt: 📈 Growing Exponentially
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: SOLUTION DEMO -->
+        <section class="slide segment-2">
+            <div>
+                <h1>✅ Copilot Plan Mode</h1>
+                <p class="subtitle">Enforcing Structure Before Code</p>
+                
+                <div class="comparison-table">
+                    <div class="comparison-row">
+                        <div class="comparison-item bad">
+                            <strong><span class="xmark">✗</span> Vibe Coding</strong>
+                            <p>Chat with AI, see what happens</p>
+                        </div>
+                        <div class="comparison-item good">
+                            <strong><span class="checkmark">✓</span> Plan Mode</strong>
+                            <p>Plan first, then implement against plan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-item bad">
+                            <strong><span class="xmark">✗</span> High Risk</strong>
+                            <p>Accumulating tech debt & contradictions</p>
+                        </div>
+                        <div class="comparison-item good">
+                            <strong><span class="checkmark">✓</span> Low Risk</strong>
+                            <p>Intentional decisions & documented trade-offs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-item bad">
+                            <strong><span class="xmark">✗</span> Ad-Hoc</strong>
+                            <p>Breaks at ~5K LOC or teams</p>
+                        </div>
+                        <div class="comparison-item good">
+                            <strong><span class="checkmark">✓</span> Scalable</strong>
+                            <p>Works for enterprise systems & teams</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: HANDS-ON PLANNING -->
+        <section class="slide segment-3">
+            <div>
+                <h1>📋 Your Turn: Planning Exercise</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Build an Expense Tracker</p>
+                
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Write a PRD</h3>
+                        <p>Features, data model, tech stack, success criteria</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Review Architecture</h3>
+                        <p>Justify choices. Consider alternatives. Assess risk.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Create Phases</h3>
+                        <p>Vertical slices: end-to-end features per phase</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Confidence Check</h3>
+                        <p>All scores ≥ 0.80? Then you're ready to code!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: IMPLEMENTATION -->
+        <section class="slide segment-4">
+            <div>
+                <h1>🚀 Watch Plan Guide Code</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Vertical Slice Implementation</p>
+                
+                <div class="phases-container">
+                    <div class="phase-card">
+                        <h3>Phase 1</h3>
+                        <p>User creates & retrieves expense</p>
+                        <div class="phase-badge">MVP</div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <h3>Phase 2</h3>
+                        <p>Add database persistence</p>
+                        <div class="phase-badge">Database</div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <h3>Phase 3</h3>
+                        <p>Categories & filtering</p>
+                        <div class="phase-badge">Features</div>
+                    </div>
+                    
+                    <div class="phase-card">
+                        <h3>Phase 4</h3>
+                        <p>Export & polish</p>
+                        <div class="phase-badge">Polish</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; background: rgba(0, 0, 0, 0.15); padding: 20px; border-radius: 12px;">
+                    <p style="font-size: 1rem; line-height: 1.6;">
+                        Notice: Each phase is <strong>completely independent</strong>. Phase 1 works end-to-end before Phase 2 begins. 
+                        If Phase 1 is wrong, we catch it in 1 hour, not after 8 hours of building the whole backend.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: DEBRIEF -->
+        <section class="slide segment-5">
+            <div>
+                <h1>🤔 Reflection & Takeaways</h1>
+                
+                <div class="reflection-questions">
+                    <div class="question">
+                        <h3>❓ What did planning protect you from?</h3>
+                        <p>Architecture contradictions? Feature creep? Unclear requirements?</p>
+                    </div>
+                    
+                    <div class="question">
+                        <h3>❓ Where did Copilot try to deviate?</h3>
+                        <p>Did the AI suggest deviations from your plan?</p>
+                    </div>
+                    
+                    <div class="question">
+                        <h3>❓ How would unplanned development have felt?</h3>
+                        <p>Faster? Chaotic? Building more than you needed?</p>
+                    </div>
+                    
+                    <div class="question">
+                        <h3>❓ Professional Takeaway</h3>
+                        <p><strong>Plan-driven development scales. Vibe coding doesn't.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <!-- SEGMENT 6: Meta-Teaching Moment -->
+        <section class="slide segment-1">
+            <h1 class="problem-title">🎓 I Practice What I Preach</h1>
+            <p class="problem-subtitle">An honest confession...</p>
+            <div class="code-block">// I vibe-coded this masterclass</div>
+            <div class="code-block">// Analyzed an article → Checked facts → Built templates → Created slides → Compiled sources (12 hours, 30-40% re-work</div>
+            <div class="code-block">// But here's what planning would have changed:</div>
+            <div class="code-block">// <strong>But:</strong> 30-40% less re-work, zero uncertainty, clear structure</div>
+            <div class="code-block">// <strong>On a team?</strong> Vibe coding = chaos. Planning = clarity</div>
+            <div class="chaos-indicator"> ✓ I practice what I preach. Here's the proof.</div>
+       </section>
+
+  </section>
+        <!-- Controls -->
+        <div class="controls">
+            <button id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+            
+            <div class="slide-indicator">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+                <div class="dot" onclick="goToSlide(2)"></div>
+                <div class="dot" onclick="goToSlide(3)"></div>
+                <div class="dot" onclick="goToSlide(4)"></div>
+                <div class="dot" onclick="goToSlide(5)"></div>
+                <span class="slide-counter"><span id="current">1</span> / 6</span>
+            </div>
+            
+            <button id="next-btn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (n >= totalSlides) currentSlide = totalSlides - 1;
+            if (n < 0) currentSlide = 0;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide + 1;
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
