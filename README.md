@@ -50,6 +50,7 @@ By the end of this 90-minute masterclass, you will:
 
 **Slides**: [Interactive HTML Slides](slides/masterclass_slides.html) - 6 animated segments with smooth CSS3 transitions
 - [Timeline Chart](slides/masterclass_timeline.png) ([SVG version](slides/masterclass_timeline.svg)) - Visual 90-minute pacing breakdown
+- [Custom vs. Generic Agents](slides/custom_vs_generic_agents.html) - 13-slide deep dive into specialized AI agents
 
 ## What's Included
 

@@ -6,6 +6,7 @@ This folder contains all detailed materials for the GitHub Copilot Plan Mode Mas
 
 - [Student Prompts](core-materials/copilot_student_prompts.md) - 8 copy-paste prompts for different planning scenarios
 - [Task Templates](core-materials/task_specific_templates.md) - 7 research-backed templates with temperature guidance
+- [Custom vs. Generic Agents](../slides/custom_vs_generic_agents.html) - Interactive slides comparing specialized vs. general AI agents
 
 ## Instructor Resources (For Teachers)
 
